@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Razorpay Clone</title>
+ <style>
+  .companiesList {
+    animation: moveCompany 10s linear infinite;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+  }
+
+  @keyframes moveCompany {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(-50%);
+    }
+  }
+</style>
+  <script src="https://cdn.tailwindcss.com"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+ <nav class="bg-[#02042a]">
+      <div class="w-full max-w-[1200px] mx-auto px-4 flex items-center justify-between">
+   
+      <!--Logo-->
+          <a href="/" class="cursor-pointer py-7 pr-7">
+      <svg viewBox="0 0 1896 401" focusable="false" aria-hidden="true" role="img" class="chakra-icon css-1xy62lf " fill='#fff' xmlns="http://www.w3.org/2000/svg" width="125px" height="30px"><path fill="#3395FF" d="M122.63 105.7l-15.75 57.97 90.15-58.3-58.96 219.98 59.88.05L285.05.48"></path><path d="M25.6 232.92L.8 325.4h122.73l50.22-188.13L25.6 232.92m426.32-81.42c-3 11.15-8.78 19.34-17.4 24.57-8.6 5.22-20.67 7.84-36.25 7.84h-49.5l17.38-64.8h49.5c15.56 0 26.25 2.6 32.05 7.9 5.8 5.3 7.2 13.4 4.22 24.6m51.25-1.4c6.3-23.4 3.7-41.4-7.82-54-11.5-12.5-31.68-18.8-60.48-18.8H324.4l-66.5 248.1h53.67l26.8-100h35.2c7.9 0 14.12 1.3 18.66 3.8 4.55 2.6 7.22 7.1 8.04 13.6l9.58 82.6h57.5l-9.32-77c-1.9-17.2-9.77-27.3-23.6-30.3 17.63-5.1 32.4-13.6 44.3-25.4a92.6 92.6 0 0 0 24.44-42.5m130.46 86.4c-4.5 16.8-11.4 29.5-20.73 38.4-9.34 8.9-20.5 13.3-33.52 13.3-13.26 0-22.25-4.3-27-13-4.76-8.7-4.92-21.3-.5-37.8 4.42-16.5 11.47-29.4 21.17-38.7 9.7-9.3 21.04-13.95 34.06-13.95 13 0 21.9 4.5 26.4 13.43 4.6 8.97 4.7 21.8.2 38.5zm23.52-87.8l-6.72 25.1c-2.9-9-8.53-16.2-16.85-21.6-8.34-5.3-18.66-8-30.97-8-15.1 0-29.6 3.9-43.5 11.7-13.9 7.8-26.1 18.8-36.5 33-10.4 14.2-18 30.3-22.9 48.4-4.8 18.2-5.8 34.1-2.9 47.9 3 13.9 9.3 24.5 19 31.9 9.8 7.5 22.3 11.2 37.6 11.2a82.4 82.4 0 0 0 35.2-7.7 82.11 82.11 0 0 0 28.4-21.2l-7 26.16h51.9L709.3 149h-52zm238.65 0H744.87l-10.55 39.4h87.82l-116.1 100.3-9.92 37h155.8l10.55-39.4h-94.1l117.88-101.8m142.4 52c-4.67 17.4-11.6 30.48-20.75 39-9.15 8.6-20.23 12.9-33.24 12.9-27.2 0-36.14-17.3-26.86-51.9 4.6-17.2 11.56-30.13 20.86-38.84 9.3-8.74 20.57-13.1 33.82-13.1 13 0 21.78 4.33 26.3 13.05 4.52 8.7 4.48 21.67-.13 38.87m30.38-80.83c-11.95-7.44-27.2-11.16-45.8-11.16-18.83 0-36.26 3.7-52.3 11.1a113.09 113.09 0 0 0-41 32.06c-11.3 13.9-19.43 30.2-24.42 48.8-4.9 18.53-5.5 34.8-1.7 48.73 3.8 13.9 11.8 24.6 23.8 32 12.1 7.46 27.5 11.17 46.4 11.17 18.6 0 35.9-3.74 51.8-11.18 15.9-7.48 29.5-18.1 40.8-32.1 11.3-13.94 19.4-30.2 24.4-48.8 5-18.6 5.6-34.84 1.8-48.8-3.8-13.9-11.7-24.6-23.6-32.05m185.1 40.8l13.3-48.1c-4.5-2.3-10.4-3.5-17.8-3.5-11.9 0-23.3 2.94-34.3 8.9-9.46 5.06-17.5 12.2-24.3 21.14l6.9-25.9-15.07.06h-37l-47.7 176.7h52.63l24.75-92.37c3.6-13.43 10.08-24 19.43-31.5 9.3-7.53 20.9-11.3 34.9-11.3 8.6 0 16.6 1.97 24.2 5.9m146.5 41.1c-4.5 16.5-11.3 29.1-20.6 37.8-9.3 8.74-20.5 13.1-33.5 13.1s-21.9-4.4-26.6-13.2c-4.8-8.85-4.9-21.6-.4-38.36 4.5-16.75 11.4-29.6 20.9-38.5 9.5-8.97 20.7-13.45 33.7-13.45 12.8 0 21.4 4.6 26 13.9 4.6 9.3 4.7 22.2.28 38.7m36.8-81.4c-9.75-7.8-22.2-11.7-37.3-11.7-13.23 0-25.84 3-37.8 9.06-11.95 6.05-21.65 14.3-29.1 24.74l.18-1.2 8.83-28.1h-51.4l-13.1 48.9-.4 1.7-54 201.44h52.7l27.2-101.4c2.7 9.02 8.2 16.1 16.6 21.22 8.4 5.1 18.77 7.63 31.1 7.63 15.3 0 29.9-3.7 43.75-11.1 13.9-7.42 25.9-18.1 36.1-31.9 10.2-13.8 17.77-29.8 22.6-47.9 4.9-18.13 5.9-34.3 3.1-48.45-2.85-14.17-9.16-25.14-18.9-32.9m174.65 80.65c-4.5 16.7-11.4 29.5-20.7 38.3-9.3 8.86-20.5 13.27-33.5 13.27-13.3 0-22.3-4.3-27-13-4.8-8.7-4.9-21.3-.5-37.8 4.4-16.5 11.42-29.4 21.12-38.7 9.7-9.3 21.05-13.94 34.07-13.94 13 0 21.8 4.5 26.4 13.4 4.6 8.93 4.63 21.76.15 38.5zm23.5-87.85l-6.73 25.1c-2.9-9.05-8.5-16.25-16.8-21.6-8.4-5.34-18.7-8-31-8-15.1 0-29.68 3.9-43.6 11.7-13.9 7.8-26.1 18.74-36.5 32.9-10.4 14.16-18 30.3-22.9 48.4-4.85 18.17-5.8 34.1-2.9 47.96 2.93 13.8 9.24 24.46 19 31.9 9.74 7.4 22.3 11.14 37.6 11.14 12.3 0 24.05-2.56 35.2-7.7a82.3 82.3 0 0 0 28.33-21.23l-7 26.18h51.9l47.38-176.7h-51.9zm269.87.06l.03-.05h-31.9c-1.02 0-1.92.05-2.85.07h-16.55l-8.5 11.8-2.1 2.8-.9 1.4-67.25 93.68-13.9-109.7h-55.08l27.9 166.7-61.6 85.3h54.9l14.9-21.13c.42-.62.8-1.14 1.3-1.8l17.4-24.7.5-.7 77.93-110.5 65.7-93 .1-.06h-.03z"></path></svg>
+          </a>
+  
+          <ul class="hidden md:flex gap-6" aria-label="Primary">
+              <li class="text-white py-7 hover:text-blue-500 cursor-pointer
+              transition-colors duration-200 relative group">
+              <a href="#">Payments</a>
+              <div class="absolute bottom-0 w-full h-1 bg-blue-500 opacity-0 
+              group-hover:opacity-100 transition-all duration-200"></div>
+            </li>
+            
+             <li class="text-white py-7 hover:text-blue-500 cursor-pointer
+              transition-colors duration-200 relative group">
+              <a href="#">Banking</a>
+              <div class="absolute bottom-0 w-full h-1 bg-blue-500 opacity-0 
+              group-hover:opacity-100 transition-all duration-200"></div>
+            </li>
+
+              <li class="text-white py-7 hover:text-blue-500 cursor-pointer
+              transition-colors duration-200 relative group">
+              <a href="#">Corporate Card</a>
+            </li>
+
+              <li class="text-white py-7 hover:text-blue-500 cursor-pointer
+              transition-colors duration-200 relative group">
+              <a href="#">Payroll</a>
+            </li>
+
+             <li class="text-white py-7 hover:text-blue-500 cursor-pointer
+              transition-colors duration-200 relative group">
+              <a href="#">Resources</a>
+              <div class="absolute bottom-0 w-full h-1 bg-blue-500 opacity-0 
+              group-hover:opacity-100 transition-all duration-200"></div>
+            </li>
+
+              <li class="text-white py-7 hover:text-blue-500 cursor-pointer
+              transition-colors duration-200 relative group">
+              <a href="#">Support</a>
+              <div class="absolute bottom-0 w-full h-1 bg-blue-500 opacity-0 
+              group-hover:opacity-100 transition-all duration-200"></div>
+            </li>
+
+             <li class="text-white py-7 hover:text-blue-500 cursor-pointer
+              transition-colors duration-200 relative group">
+              <a href="#">Pricing</a>
+              <div class="absolute bottom-0 w-full h-1 bg-blue-500 opacity-0 
+              group-hover:opacity-100 transition-all duration-200"></div>
+            </li>
+            </ul>
+
+            <div class="hidden md:flex space-x-6">
+                <img class="py-7" src="image.png"
+                width="28px">
+
+              <button class="py-1 px-3 h-9 w-24 mt-5 text-white border border-blue-500 rounded text-sm font-semibold">Log in</button>
+
+            <button class="h-9 w-28 mt-5 bg-white text-blue-500 border rounded text-sm font-semibold flex items-center justify-center hover:text-blue-600">
+  Sign Up <i class="fa-solid fa-arrow-right ml-2 mt-[2px]"></i>
+</button>
+
+
+    </div>
+</nav>
+<div class="bg-[#02042a] w-full min-h-[500px] flex flex-col md:flex-row items-center px-4">
+
+    <div class="w-full md:w-[400px] h-auto mt-8 md:mt-[50px] md:ml-[300px]">
+      <h1 class="text-white font-bold text-2xl md:text-[30px] mt-4 md:mt-[50px] md:ml-[30px]">
+Power your finance,
+        <br/>
+        grow your business
+      </h1>
+      <div class="bg-green-300 h-[4px] w-[28px] relative left-[35px] top-[80px]"></div>
+    <p class="text-white text-base md:text-[17px] font-sans md:ml-[35px] mt-6 md:mt-[100px] leading-relaxed">
+  Accept payments from customers. Automate payouts to vendors & employees. Never run out of working capital.
+</p>
+
+      <button class="text-white font-bold px-1.5 py-1.5 bg-blue-500 h-[40px] w-[120px] font-sans border rounded-sm mt-6 md:mt-[100px] md:ml-[35px]" >Sign Up Now</button>
+
+    </div>
+<div class="w-full md:w-[500px] h-auto relative md:left-[50px] mt-8">
+      <img src="hero-illustration.jpg" width="430px"/>
+    </div>
+ </div>
+
+<div class="h-[160px] w-[100%]">
+<svg
+          viewBox="0 0 1446 199"
+          focusable="false"
+          class="chakra-icon css-1w3t3sf"
+          xmlns="http://www.w3.org/2000/svg"
+          height="160px"
+          width="100%"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M -6 68.5 V 0 H 1445 V 91 L 1289 170 L -6 68.5 Z"
+            fill="#02042B"
+          ></path>
+        </svg>
+</div>
+
+<div class="text-center text-[18px] text-black font-bold mt-8">Accept Payments with Razorpay Payment Suite</div>
+<div class="h-[6px] w-[33px] bg-green-300 mx-auto mt-2 rounded-2xl"></div>
+
+
+<div class="bg-white h-[750px] w-[100%] flex">
+  <div class="w-full max-w-[1100px] h-auto mx-auto border-2 border-gray-300 mt-12 flex">
+
+              <div class="w-[330px] h-[420px] mt-[33px] ml-[60px] bg-transparent">
+           
+               <h1 class="text-2xl font-bold">
+  Supercharge your business with the all-powerful 
+  <span class="text-blue-400">Payment Gateway</span>
+</h1>
+           
+                <ul class="list-none space-y-2 text-gray-800 text-base mt-[10px]">
+                     <li class="flex items-start"> <span class="text-green-500 text-lg mr-2">
+                       ✔</span> 100+ Payment Methods</li>     
+
+                     <li class="flex items-start"> <span class="text-green-500 text-lg mr-2">
+                       ✔</span> Industry Leading Success Rate</li>  
+
+                     <li class="flex items-start"> <span class="text-green-500 text-lg mr-2">
+                       ✔</span> Superior Checkout Experience</li>  
+
+                      <li class="flex items-start"> <span class="text-green-500 text-lg mr-2">
+                       ✔</span> Easy to Integrate</li>  
+
+                       <li class="flex items-start"> <span class="text-green-500 text-lg mr-2">
+                        ✔</span> Instant Settlements from day 1</li>  
+
+                       <li class="flex items-start"> <span class="text-green-500 text-lg mr-2">
+                        ✔</span> In-depth Reporting and Insight</li>  
+                 </ul>
+
+                 <div class="mt-[40px] flex h-[40px] w-[320px]">
+
+                   <div class="w-[152px] bg-blue-500 flex rounded-e-sm flex justify-center md:justify-start">
+                     <button class="text-white font-sans ml-[15px]">Sign Up Now</button>
+                     <i class="fa-solid fa-arrow-right text-white px-[15px] py-[12px]"></i>
+                   </div>
+
+                   <div class="w-[155px] font-bold flex ">
+                    <button class="text-blue-500 font-sans ml-[17px]">Know More</button>
+                    <i class="fa-solid fa-chevron-right  text-blue-500 flex justify-center md:justify-start px-[7px] py-[13.5px]"></i>
+                  </div>
+                 </div>
+
+              </div>
+
+         <div class="w-[90%] h-[50%] ">
+                <img src="payment-suite.png" >
+        </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-6 max-w-[1200px] mx-auto mt-10">
+  <!-- Each card -->
+  <div class="border-2 border-gray-100 p-6 rounded-md hover:shadow-md transition-all duration-200">
+      <div class="flex justify-between items-start">
+        <h2 class="font-bold text-2xl font-sans">Payments Links</h2>
+            <i class="fa-solid fa-link text-blue-500 text-2xl hover:scale-110 hover:text-blue-600"></i>
+      </div>
+    <p class="text-gray-500 mt-4 text-sm">Share payment link via email, SMS, etc. and get paid immediately.</p>
+    <div class="text-blue-500 font-bold mt-4 flex items-center gap-1">
+      <a href="#">Know More</a>
+      <i class="fa-solid fa-chevron-right text-[13px]"></i>
+    </div>
+  </div>
+
+  <div class="border-2 border-gray-100 p-6 rounded-md hover:shadow-md transition-all duration-200">
+      <div class="flex justify-between items-start">
+       <h2 class="font-bold text-2xl font-sans">Subscription</h2>
+          <i class="fa-solid fa-hand-holding-dollar text-blue-500 text-2xl hover:scale-110 hover:text-blue-600"></i>
+      </div>
+    <p class="text-gray-500 mt-4 text-sm"> Subscription plans with automated
+recurring transactions on various
+payment modes.</p>
+    <div class="text-blue-500 font-bold mt-4 flex items-center gap-1">
+      <a href="#">Know More</a>
+      <i class="fa-solid fa-chevron-right text-[13px]"></i>
+    </div>
+  </div>
+
+  <div class="border-2 border-gray-100 p-6 rounded-md hover:shadow-md transition-all duration-200">
+      <div class="flex justify-between items-start">
+       <h2 class="font-bold text-2xl font-sans">Payments Pages</h2>
+         <i class="fa-solid fa-newspaper text-blue-500 text-2xl hover:scale-110 hover:text-blue-600"></i>
+      </div>
+    <p class="text-gray-500 mt-4 text-sm">Take your store online instantly with
+zero coding. Accept international &
+domestic payments.</p>
+    <div class="text-blue-500 font-bold mt-4 flex items-center gap-1">
+      <a href="#">Know More</a>
+      <i class="fa-solid fa-chevron-right text-[13px]"></i>
+    </div>
+  </div>
+
+  <div class="border-2 border-gray-100 p-6 rounded-md hover:shadow-md transition-all duration-200">
+      <div class="flex justify-between items-start">
+       <h2 class="font-bold text-2xl font-sans">Route</h2>
+         <i class="fa-solid fa-route text-blue-500 text-2xl hover:scale-110 hover:text-blue-600"></i>
+      </div>
+    <p class="text-gray-500 mt-4 text-sm">Split incoming payments auto-matically
+to vendor's accounts, manage
+marketplace money flow...</p>
+    <div class="text-blue-500 font-bold mt-4 flex items-center gap-1">
+      <a href="#">Know More</a>
+      <i class="fa-solid fa-chevron-right text-[13px]"></i>
+    </div>
+  </div>
+
+ <div class="border-2 border-gray-100 p-6 rounded-md hover:shadow-md transition-all duration-200">
+   <div class="flex justify-between items-start">
+     <h2 class="font-bold text-2xl font-sans">Payment Buttons</h2>
+      <i class="fa-solid fa-mobile-screen-button text-blue-500 text-2xl hover:scale-110 hover:text-blue-600"></i>
+   </div>
+    <p class="text-gray-500 mt-4 text-sm">Create, Copy & Collect with Payments
+                                          Button. Collect one time or subscription
+                                          payments & more.</p>
+    <div class="text-blue-500 font-bold mt-4 flex items-center gap-1">
+      <a href="#">Know More</a>
+      <i class="fa-solid fa-chevron-right text-[13px]"></i>
+    </div>
+  </div>
+
+   <div class="border-2 border-gray-100 p-6 rounded-md hover:shadow-md transition-all duration-200">
+    
+    <div class="flex justify-between items-start">
+    <h2 class="font-bold text-2xl font-sans">Smart Collects</h2>
+    <i class="fa-solid fa-building-columns text-blue-500 text-2xl hover:scale-110 hover:text-blue-600"></i>
+    </div>
+    <p class="text-gray-500 mt-4 text-sm">Automatically reconcile incoming NEFT,
+                                          RTGS, IMPS, UPI PAYMENTS USING Virtual
+                                          Accounts & UPI-IDs..</p>
+    <div class="text-blue-500 font-bold mt-4 flex items-center gap-1">
+      <a href="#">Know More</a>
+      <i class="fa-solid fa-chevron-right text-[13px]"></i>
+    </div>
+  </div>
+</div>
+
+<div class="bg-gradient-to-r from-indigo-500 via-blue-900 to-[#02042a] h-[26px] w-full mt-12"></div>
+
+<!--Main Background start-->
+<div class="bg-[#02042a] py-10 px-4 md:px-0">
+  <!-- Heading -->
+  <div class="text-white text-lg md:text-xl font-bold text-center md:text-left md:ml-[590px]">Explore Razorpay Business Banking</div>
+  <div class="h-[5px] w-[35px] bg-green-300 mx-auto md:ml-[708px] mt-4 rounded-2xl"></div>
+
+  <!-- Main Content Container -->
+  <div class="flex flex-col md:flex-row items-center justify-center md:justify-between mt-10 md:mt-16 max-w-[1100px] mx-auto border-2 border-gray-600 p-6">
+    <!-- Text Content -->
+    <div class="w-full md:w-[50%] space-y-5">
+      <h1 class="text-white text-2xl font-bold leading-snug">Manage your company's finance <br> with <span class="text-green-300">Razorpay Business Banking</span></h1>
+      <ul class="text-white space-y-2">
+        <li class="flex items-start"><span class="text-green-500 mr-2">✔</span> Open a fully digital current account</li>
+        <li class="flex items-start"><span class="text-green-500 mr-2">✔</span> Automatic payables & compliments payments</li>
+        <li class="flex items-start"><span class="text-green-500 mr-2">✔</span> Simplify and track spends with Corporate cards</li>
+        <li class="flex items-start"><span class="text-green-500 mr-2">✔</span> View financial insights at a glance</li>
+      </ul>
+      <!-- Buttons -->
+      <div class="flex flex-wrap gap-4 mt-6">
+        <button class="bg-blue-500 text-white font-semibold py-2 px-4 rounded flex items-center">Sign Up Now <i class="fa-solid fa-arrow-right ml-2"></i></button>
+        <button class="text-blue-500 font-semibold py-2 px-4 flex items-center">Know More <i class="fa-solid fa-chevron-right ml-2"></i></button>
+      </div>
+    </div>
+
+    <!-- Image -->
+    <div class="w-full md:w-[50%] mt-10 md:mt-0">
+      <img src="buisness-banking.png" alt="Business Banking" class="w-full h-auto object-contain">
+    </div>
+  </div>
+
+  <!-- 3 Feature Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1100px] mx-auto mt-12">
+    <!-- Card 1 -->
+    <div class="border-2 border-gray-500 p-4 rounded text-white relative">
+      <h2 class="text-xl font-bold mb-2">Current Account</h2>
+      <p class="text-gray-400 text-sm mb-2">Current accounts for fast-growing businesses, supported by the best-in-class technology.</p>
+      <div class="text-blue-500 font-semibold flex items-center gap-2">
+        <a href="#">Know More</a>
+        <i class="fa-solid fa-chevron-right text-sm"></i>
+      </div>
+      <i class="fa-solid fa-building-columns text-blue-500 text-2xl absolute top-4 right-4"></i>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="border-2 border-gray-500 p-4 rounded text-white relative">
+      <h2 class="text-xl font-bold mb-2">Capital & Credit</h2>
+      <p class="text-gray-400 text-sm mb-2">Instant additional cash and corporate cards designed for growing business.</p>
+      <div class="text-blue-500 font-semibold flex items-center gap-2">
+        <a href="#">Know More</a>
+        <i class="fa-solid fa-chevron-right text-sm"></i>
+      </div>
+      <i class="fa-solid fa-coins text-blue-500 text-2xl absolute top-4 right-4"></i>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="border-2 border-gray-500 p-4 rounded text-white relative">
+      <h2 class="text-xl font-bold mb-2">Payouts</h2>
+      <p class="text-gray-400 text-sm mb-2">Make simple, reliable & secure payouts to bank accounts, UPI IDs or wallets.</p>
+      <div class="text-blue-500 font-semibold flex items-center gap-2">
+        <a href="#">Know More</a>
+        <i class="fa-solid fa-chevron-right text-sm"></i>
+      </div>
+      <i class="fa-solid fa-wallet text-blue-500 text-2xl absolute top-4 right-4"></i>
+    </div>
+  </div>
+
+  <!-- Demo Banner -->
+  <div class="flex flex-col md:flex-row items-center justify-between border-2 border-gray-500 max-w-[1000px] mx-auto mt-12 p-4 gap-4 text-white">
+    <p class="text-base md:text-lg">Check out the live demo to learn how RazorpayX works. No sign-up required!</p>
+    <button class="bg-blue-500 text-white py-2 px-4 rounded flex items-center gap-2">Check out the demo <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+<!--Main Background end-->
+<!-- Gradient Divider Bar Start-->
+<div class="w-full h-[35px] bg-gradient-to-r from-[#1E2235] via-blue-950 to-[#02042a]"></div>
+<!-- Gradient Divider Bar End -->
+
+
+<!--White Background Start-->
+<div class="w-full bg-white">
+  <!-- Banner Image -->
+  <div class="w-full h-[350px]">
+    <img src="image6.jpg" class="w-full h-full object-cover" alt="Banner Image" />
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-6xl mx-auto px-4 py-10">
+    <!-- Title Section -->
+    <div class="mb-8">
+      <h2 class="text-4xl font-bold leading-snug">
+        New in the <br /><span class="text-blue-600">Razorpay</span> Product Suite
+      </h2>
+    </div>
+
+    <!-- Card Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Card 1 -->
+      <div class="border-2 border-gray-200 p-6 rounded-md hover:shadow-xl">
+        <div class="flex justify-between items-start">
+          <h3 class="text-xl font-bold">Magic Checkout</h3>
+          <i class="fa-brands fa-cc-mastercard text-blue-500 text-2xl"></i>
+        </div>
+        <p class="text-gray-500 mt-3 text-sm">Improve your order conversion rates & reduce return-to-origins. Boost your business by 20%</p>
+        <div class="text-blue-500 font-semibold mt-4 flex items-center space-x-1">
+          <a href="#">Know More</a>
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="border-2 border-gray-200 p-6 rounded-md hover:shadow-xl">
+        <div class="flex justify-between items-start">
+          <h3 class="text-xl font-bold">Corporate Cards</h3>
+          <i class="fa-brands fa-xing text-blue-500 text-2xl"></i>
+        </div>
+        <p class="text-gray-500 mt-3 text-sm">Simplify your recurring, international and team expenses with savings on every spend. Save up to 10 lacs every month</p>
+        <div class="text-blue-500 font-semibold mt-4 flex items-center space-x-1">
+          <a href="#">Know More</a>
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="border-2 border-gray-200 p-6 rounded-md hover:shadow-xl">
+        <div class="flex justify-between items-start">
+          <h3 class="text-xl font-bold">Payment Buttons</h3>
+          <i class="fa-regular fa-circle-dot text-blue-500 text-2xl"></i>
+        </div>
+        <p class="text-gray-500 mt-3 text-sm">Accept payments on your website, in less than 5 minutes. No developer needed.</p>
+        <div class="text-blue-500 font-semibold mt-4 flex items-center space-x-1">
+          <a href="#">Know More</a>
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="border-2 border-gray-200 p-6 rounded-md hover:shadow-xl">
+        <div class="flex justify-between items-start">
+          <h3 class="text-xl font-bold">UPI Autopay</h3>
+          <i class="fa-solid fa-indian-rupee-sign text-blue-500 text-2xl"></i>
+        </div>
+        <p class="text-gray-500 mt-3 text-sm">Allow customers to set up recurring payments using UPI Apps.</p>
+        <div class="text-blue-500 font-semibold mt-4 flex items-center space-x-1">
+          <a href="#">Know More</a>
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="border-2 border-gray-200 p-6 rounded-md hover:shadow-xl">
+        <div class="flex justify-between items-start">
+          <h3 class="text-xl font-bold">Smart Collect</h3>
+          <i class="fa-solid fa-tower-broadcast text-blue-500 text-2xl"></i>
+        </div>
+        <p class="text-gray-500 mt-3 text-sm">Automatically reconcile incoming NEFT, RTGS, IMPS, UPI payments using Virtual Accounts & UPI-IDs.</p>
+        <div class="text-blue-500 font-semibold mt-4 flex items-center space-x-1">
+          <a href="#">Know More</a>
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--White Background End-->
+
+<!--Blue Background Start-->
+<div class="w-full bg-[#02042a] relative">
+  <!-- Background Image -->
+  <img src="image7.jpg" class="w-full h-full object-cover absolute inset-0 z-0" alt="Features Background" />
+
+  <!-- Overlay Content -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 py-16 text-white">
+    <!-- Heading -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold">Features</h2>
+      <div class="h-[4px] w-[25px] bg-green-300 mx-auto mt-2 rounded-2xl"></div>
+      <p class="mt-2 text-gray-200 text-sm">Empower your business with all the right tools to accept</p>
+      <p class="text-gray-200 text-sm">online payments and provide the best customer experience</p>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Feature Card -->
+      <div class="p-4">
+        <img src="image8.jpg" class="h-9 w-9 mb-4" alt="Instant Activation" />
+        <h3 class="font-bold text-lg mb-2">Instant Activation</h3>
+        <p class="text-gray-300 text-sm">Get activated and transact within 2 minutes. Completely online onboarding with minimum documentation.</p>
+      </div>
+
+      <div class="p-4">
+        <img src="simple-pricing.svg" class="h-9 w-9 mb-4" alt="Simple Pricing" />
+        <h3 class="font-bold text-lg mb-2">Simple Pricing</h3>
+        <p class="text-gray-300 text-sm">Our innovative payment solutions with competitive pricing make payments simpler.</p>
+      </div>
+
+      <div class="p-4">
+        <img src="easy-integration.svg" class="h-9 w-9 mb-4" alt="Easy Integration" />
+        <h3 class="font-bold text-lg mb-2">Easy Integration</h3>
+        <p class="text-gray-300 text-sm">With plugins for all major platforms and languages, integrate and go live with Razorpay in less than an hour.</p>
+      </div>
+
+      <div class="p-4">
+        <img src="industry-support-icon.svg" class="h-9 w-9 mb-4" alt="Industry Support" />
+        <h3 class="font-bold text-lg mb-2">Best in Industry Support</h3>
+        <p class="text-gray-300 text-sm">Always available email, phone and chat based support to help you in your every step.</p>
+      </div>
+
+      <div class="p-4">
+        <img src="api-driven-icon.svg" class="h-9 w-9 mb-4" alt="API Driven" />
+        <h3 class="font-bold text-lg mb-2">API Driven</h3>
+        <p class="text-gray-300 text-sm">Build your business for scale with our complete API-driven automation that requires zero manual intervention.</p>
+      </div>
+
+      <div class="p-4">
+        <img src="dashboard-reporting-icon.svg" class="h-9 w-9 mb-4" alt="Dashboard Reporting" />
+        <h3 class="font-bold text-lg mb-2">Dashboard Reporting</h3>
+        <p class="text-gray-300 text-sm">Real-time data and insights on your Razorpay Dashboard to make informed business decisions.</p>
+      </div>
+
+      <div class="p-4">
+        <img src="payment-modes.svg" class="h-9 w-9 mb-4" alt="100+ Payment Modes" />
+        <h3 class="font-bold text-lg mb-2">100+ payment modes</h3>
+        <p class="text-gray-300 text-sm">Offer your customers the luxury of all payment modes including Credit/Debit cards, Netbanking, UPI, Wallets etc.</p>
+      </div>
+
+      <div class="p-4">
+        <img src="secure-icon.svg" class="h-9 w-9 mb-4" alt="Secure" />
+        <h3 class="font-bold text-lg mb-2">Secure</h3>
+        <p class="text-gray-300 text-sm">PCI DSS Level 1 compliant solution which removes your burden of regulatory compliance.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!--Blue Background End-->
+
+
+
+<!--White 2 Background Start-->
+<div class="bg-[#F5F9FF] w-full py-16 px-4">
+  <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-8">
+    <!-- Left -->
+    <div class="w-full lg:w-1/2">
+      <div class="w-1 h-6 bg-red-500 mb-6"></div>
+      <h2 class="text-xl font-bold text-gray-700 mb-4">Join the 50,00,000+ businesses using Razorpay</h2>
+      <div class="h-[5px] w-[28px] bg-green-400 mb-6 rounded-2xl"></div>
+      <p class="text-sm text-gray-700 font-serif leading-relaxed">
+        We make it easier for you to focus on building great products while we work on simplifying your payments. Become one of us by joining thousands of our happy users and simplify the online payment experience for your customers.
+      </p>
+      <p class="text-sm text-gray-700 font-serif leading-relaxed mt-4">
+        Focus on your business while we handle the complexities of payments for you.
+      </p>
+    </div>
+
+    <!-- Right -->
+    <div class="w-full lg:w-1/2 relative overflow-hidden h-80">
+      <div class="absolute top-0 w-full h-20 bg-gradient-to-b from-[#f4f8ff] to-transparent z-10"></div>
+      <img src="image9.jpg" alt="Companies List" class="w-full h-full object-cover companiesList" />
+      <div class="absolute bottom-0 w-full h-20 bg-gradient-to-t from-[#f4f8ff] to-transparent z-10"></div>
+    </div>
+  </div>
+</div>
+<!--White 2 Background End-->
+
+<!--Photo Background Start-->
+<div class="bg-white h-[575px] w-[100%] relative bottom-[83px]">
+  <!--Heading Start-->
+  <h2 class="font-sans font-bold text-[20px] text-gray-700 relative top-[70px] text-center">An Experience <br/> People Love to Talk About</h2>
+    <div class="h-[5px] w-[28px] bg-green-400 mt-[77px] ml-[743px] rounded-2xl"></div>
+  <!--Heading End-->
+<div class="bg-transparent h-[120px] w-[150px] ml-[300px] mt-[30px]">
+  <img src="image10.jpg" class="h-[100%] w-[100%]">
+</div>
+
+<div class="bg-transparent h-[165px] w-[175px] ml-[415px] relative bottom-[30px]">
+  <img src="image11.jpg" class="h-[100%] w-[100%] rounded-[10px]">
+</div>
+
+<div class="h-[70px] w-[70px] bg-gray-50 rounded-full relative bottom-[145px] left-[280px]">
+  <div class="h-[45px] w-[45px] bg-blue-100 rounded-full relative top-[12px] left-[12px] text-center">
+    <i class="fa-solid fa-chevron-left text-[22px] relative top-[10px] "></i>
+  </div>
+</div>
+
+<div class="h-[260px] w-[500px] relative bottom-[260px] left-[680px]">
+
+    <div class="h-[40px] w-[50px]">
+        <img src="image12.jpg" class="w-[100%] h-[100%]">
+    </div>
+
+    <h1 class="text-gray-800 text-[19px] font-serif">Readymade Closed Wallet <h1 class="text-gray-800 text-[19px] font-serif relative bottom-[5px]">Solution For Quick Refunds</h1></h1>
+    <h6 class="text-gray-500 font-sans underline relative bottom-[7px]">Learn More</h6>
+    <h1 class="text-gray-900 font-extrabold text-[16px] font-sans relative bottom-[3px]">Lorem Ipsum</h1>
+    <h2 class="text-gray-700 text-[15px] font-sans font-semibold relative bottom-[4px]">CEO, XYZ Engineering Company</h2>
+
+    <div class="h-[47px] w-[60px]">
+      <img src="image13.jpg" class="w-[100%] h-[100%]">
+    </div>
+
+
+
+
+
+</div>
+
+<div class="h-[70px] w-[70px] bg-gray-50 rounded-full relative bottom-[475px] left-[1000px]">
+  <div class="h-[45px] w-[45px] bg-blue-100 rounded-full relative top-[12px] left-[12px] text-center">
+    <i class="fa-solid fa-chevron-right text-[22px] relative top-[10px]"></i>
+  </div>
+</div>
+
+<div class="h-[20px] w-[110px] flex justify-between relative bottom-[310px] left-[685px] ">
+  <div class="h-[9px] w-[9px] rounded-full bg-gray-300 "></div>
+  <div class="h-[9px] w-[9px] rounded-full bg-blue-400 "></div>
+  <div class="h-[9px] w-[9px] rounded-full bg-gray-300 "></div>
+  <div class="h-[9px] w-[9px] rounded-full bg-gray-300 "></div>
+  <div class="h-[9px] w-[9px] rounded-full bg-gray-300 "></div>
+  <div class="h-[9px] w-[9px] rounded-full bg-gray-300 "></div>
+</div>
+
+</div>
+<!--Photo Background End-->
+
+<!-- Blue Background Start -->
+<div class="w-full relative bg-cover bg-center">
+  <!-- Background Image -->
+  <img src="image14.jpg" alt="Background" class="w-full h-[300px] sm:h-[400px] object-cover">
+
+  <!-- Content Container -->
+  <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row justify-between items-center py-10 sm:py-20">
+    
+    <!-- Left Part -->
+    <div class="w-full lg:w-1/2 text-white">
+      <h1 class="font-bold text-2xl sm:text-3xl leading-snug font-sans">Supercharge your business with Razorpay</h1>
+      <div class="h-[5px] w-[25px] bg-green-300 mt-2 rounded-2xl"></div>
+      <p class="mt-6 text-sm sm:text-base font-sans font-semibold leading-relaxed">
+        Sign up now to experience the future of payments and offer your customers the best checkout experience.
+      </p>
+      <ul class="mt-6 space-y-2 text-sm sm:text-base">
+        <li class="flex items-center"><span class="mr-2 text-lg">✔</span>Quick Onboarding</li>
+        <li class="flex items-center"><span class="mr-2 text-lg">✔</span>Access to entire product suite</li>
+        <li class="flex items-center"><span class="mr-2 text-lg">✔</span>API access</li>
+        <li class="flex items-center"><span class="mr-2 text-lg">✔</span>24x7 support</li>
+      </ul>
+      <div class="mt-6 inline-flex items-center bg-white text-blue-500 px-5 py-2 rounded-sm font-semibold">
+        <button class="mr-2 font-sans">Sign Up</button>
+        <i class="fa-solid fa-arrow-right"></i>
+      </div>
+    </div>
+
+    <!-- Right Part (SVG) -->
+    <div class="hidden lg:block w-[270px] h-auto mt-10 lg:mt-0">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 338"><defs><linearGradient id="a" x1="0%" y1="50%" y2="50%"><stop offset="0%" stop-color="#F2F5F9"/><stop offset="100%" stop-color="#C6DFFE"/></linearGradient><linearGradient id="b" x1="56.55%" x2="43.6%" y1="68.36%" y2="37.99%"><stop offset="0%" stop-color="#77CDE6"/><stop offset="99.88%" stop-color="#0098E9"/></linearGradient><path id="d" d="M145.19 85.74L112 0 0 64.42l33.2 85.64z"/><filter id="c" width="116.5%" height="116%" x="-4.1%" y="-7.3%" filterUnits="objectBoundingBox"><feOffset dx="6" dy="1" in="SourceAlpha" result="shadowOffsetOuter1"/><feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="3"/><feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/></filter><linearGradient id="e" x1="0%" y1="50%" y2="50%"><stop offset="0%" stop-color="#F2F5F9"/><stop offset="100%" stop-color="#C6DFFE"/></linearGradient><linearGradient id="f" x1="3.45%" y1="59.54%" y2="40.09%"><stop offset="0%" stop-color="#FF6B97"/><stop offset="100%" stop-color="#FFAF8C"/></linearGradient><path id="g" d="M103.04 38.94L15.2 89.5c-.76.43-1.57.12-1.87-.72L.09 53.02a2 2 0 0 1 .82-2.26L88.78.19c.75-.42 1.57-.12 1.87.72l13.2 35.76c.3.82-.09 1.84-.81 2.27z"/></defs><g fill="none" fill-rule="evenodd"><path fill="#252B4F" fill-rule="nonzero" d="M357.52 220.06l-160.77 93.77L24.28 216l162.52-93.54z" opacity=".15"/><g fill-rule="nonzero"><path fill="#EAF1FA" d="M334.85 167.54l23.3 51.07a1.33 1.33 0 0 1-1.84 1.72l-39.87-21.05 16.58-24.81 1.83-6.93z"/><path fill="#EEF6FF" d="M332.62 168.59l20.4 45.47c.2.48-.31.93-.77.7l-41.89-22.14 17.18-22.98 5.08-1.05z"/><path fill="#C6DFFE" d="M331 169.1l6.34 3.5-5.35 9.22-5.48-2.86z"/><path fill="#C6DFFE" d="M312.12 190.3l38.99 20.74-15.93-35.49.23-.64 17.6 39.18c.21.48-.3.93-.76.7l-41.89-22.14 1.76-2.35z"/></g><path fill="url(#a)" fill-rule="nonzero" d="M239.7 150.25L183.79 5.85l2.78-3.2-6.29-2.02a5.41 5.41 0 0 0-5.2.12L2.93 99.84a5.42 5.42 0 0 0-2.36 6.66L41.9 213.06a6.48 6.48 0 0 1 2.7 3.26l5.62 14.5c.45 1.18.58 2.48.3 3.74l-.12.51 6.66 17.2a5.46 5.46 0 0 0 3.63 3.28l6.05 1.9.2-3.65 170.9-98.36a4.21 4.21 0 0 0 1.88-5.19z" transform="matrix(-1 0 0 1 359.94 0)"/><path fill="#FFF" fill-rule="nonzero" d="M350.62 102.76L177.58 3.2a5.46 5.46 0 0 0-7.8 2.74l-56.48 145.8a5.4 5.4 0 0 0 2.36 6.65l172.1 99.03a5.46 5.46 0 0 0 7.81-2.75l56.9-146.72a4.23 4.23 0 0 0-1.85-5.19z"/><path fill="url(#b)" fill-rule="nonzero" d="M228.91 140.21l-47.4-122.57-160.03 92.09L68.9 232.15z" transform="matrix(-1 0 0 1 359.94 0)"/><g fill-rule="nonzero" transform="matrix(-1 0 0 1 303.76 48.3)"><use fill="#000" filter="url(#c)" xlink:href="#d"/><use fill="#FFF" fill-rule="evenodd" xlink:href="#d"/></g><path fill="#E8F0FA" fill-rule="nonzero" d="M188.22 57.35l3.53-9.06 112.01 64.42-3.88 10.07z"/><path fill="#E8F0FA" fill-rule="nonzero" d="M188.22 57.35l3.53-9.06 112.01 64.42-3.88 10.07zm14.43 45.13l1.98-5.03 62.84 35.8-2.18 5.6zm12.99-11.93l49.23 28.29-2.73 7.07-49.12-28.76z"/><path fill="#FD6F8D" d="M296.77 117.28c.36-.02.68-.15.95-.42.28-.26.5-.61.66-1.07a3 3 0 0 0 .18-1.34 2.57 2.57 0 0 0-1.34-2.03 2.07 2.07 0 0 0-1.14-.3c-.36.02-.68.15-.95.41a3.34 3.34 0 0 0-.86 2.42c.01.44.15.82.38 1.17s.55.63.93.85c.43.25.82.33 1.19.31z"/><path fill="#08CA73" d="M290.72 113.83c.36-.02.68-.15.95-.41.28-.27.5-.62.66-1.08.16-.46.23-.9.19-1.34a2.57 2.57 0 0 0-1.35-2.03 2.07 2.07 0 0 0-1.14-.3c-.36.02-.68.15-.95.41a3.34 3.34 0 0 0-.86 2.42c.02.44.15.82.38 1.17s.55.64.93.86c.44.24.82.32 1.19.3z"/><path fill="#C6DFFE" fill-rule="nonzero" d="M328.06 183.24l-8.26 21.2c-.15.42-.64.57-1.03.36h-.03c-.3-.18-.42-.54-.3-.84l8.29-21.23a.7.7 0 0 1 1-.36c.33.18.45.54.33.87z"/><g fill-rule="nonzero"><path fill="#C6DFFE" d="M292.73 252.6l4.99-13.24-175.68-101.02-5.56 13.7a2.98 2.98 0 0 0 1.3 3.73l170.6 98.36c1.63.94 3.68.21 4.35-1.54z"/><path fill="url(#e)" d="M175.52 2.71L2.6 102.46l3.63 9.65a2.98 2.98 0 0 0 4.27 1.54L178.46 16.8a3 3 0 0 0 1.27-3.68l-4.2-10.4z" transform="matrix(-1 0 0 1 297.93 138.1)"/><path fill="#C6DFFE" d="M2.72 234.05l165.72 95.28a9.13 9.13 0 0 0 9.86-.5l117.82-85.25 1.6-4.25-176.89-97.1L2.4 227.96a3.65 3.65 0 0 0 .33 6.09z"/><path fill="#EEF6FF" d="M3.32 233.17l162 93.15a12.12 12.12 0 0 0 13.16-.7l119.24-86.26-175.68-101.02L2.9 224.58a5.11 5.11 0 0 0 .42 8.6z"/><path fill="#D8E3F8" d="M204.79 294.09l76.72-55.58-156.44-90.06-79.15 57.36zM71.74 263.12l36.87 21.2 26.35-19.1-36.87-21.19z"/></g><g fill-rule="nonzero"><path fill="#FFF" d="M327.15 275.96v4.62l-91.47 52.67v-4.61z"/><path fill="#C2C6D8" d="M323.16 273.64l3.99 2.32-91.47 52.68-4.02-2.3z"/><path fill="#A6ADCB" d="M323.16 273.64l.03.03c1.18-.66 3.02.33 4.14 2.23 1.12 1.9 1.03 4.01-.15 4.7-.06.04-.15.07-.21.1l-11.89 6.84c1.18-.7 1.24-2.77.12-4.7-1.12-1.9-2.96-2.93-4.14-2.23h-.03l12.13-6.97zm-91.5 52.71c-4 2.29-11.62 10.43-10.89 10.85.7.43 10.89-1.6 14.91-3.92 4.02-2.35-.03-9.25-4.02-6.93z"/><path fill="#8E97B9" d="M235.65 333.28c1.18-.69 1.24-2.77.15-4.7-1.09-1.93-2.96-2.9-4.14-2.23l2-1.18a6.03 6.03 0 0 1 3.17 2.8c.85 1.45 1.12 3 .85 4.14l-2.03 1.17z"/><path fill="#C2C6D8" d="M312.48 286.21v1c0 .48-.24.9-.67 1.15l-60.55 34.88a.44.44 0 0 1-.67-.39v-1c0-.48.25-.9.67-1.14l60.55-34.86c.28-.18.67.03.67.36z"/></g><use fill="url(#f)" fill-rule="nonzero" transform="matrix(-1 0 0 1 270.55 107.57)" xlink:href="#g"/><path fill="#FFF" d="M188.5 141.3a8.05 8.05 0 0 1-1.5-1.84l1.47-1.38a8.36 8.36 0 0 0 2.86 2.85c.56.33 1.02.5 1.37.53.36.02.58-.1.68-.39.09-.25.02-.54-.2-.86a8.2 8.2 0 0 0-1.35-1.39 12.29 12.29 0 0 1-1.96-2 3.89 3.89 0 0 1-.76-1.62c-.08-.5-.02-1 .16-1.54.21-.6.58-1.05 1.1-1.34a2.95 2.95 0 0 1 1.85-.28c.72.1 1.48.38 2.29.85.71.43 1.38.94 1.98 1.54.61.6 1.05 1.18 1.32 1.74l-1.46 1.38a8.23 8.23 0 0 0-1.14-1.53 6.39 6.39 0 0 0-1.37-1.1 2.4 2.4 0 0 0-1.25-.42c-.35.01-.58.17-.69.48a.74.74 0 0 0 .01.51c.06.18.22.4.46.67.24.27.62.64 1.14 1.1.84.72 1.47 1.38 1.89 1.96a4 4 0 0 1 .76 1.62c.09.5.04 1-.14 1.51-.34.98-.98 1.51-1.93 1.62-.95.1-2.1-.24-3.48-1.06a11.4 11.4 0 0 1-2.11-1.6zm7.95 4.92l3.47-9.97 2.63 1.56-3.47 9.97-2.63-1.56zm15.23 2.24l-1.74 5a8.7 8.7 0 0 1-1.98-.5c-.7-.26-1.4-.6-2.09-1a8.72 8.72 0 0 1-2.6-2.3 6.36 6.36 0 0 1-.91-5.98 4.7 4.7 0 0 1 1.57-2.3c.7-.52 1.51-.75 2.44-.7a6.4 6.4 0 0 1 2.96 1c.72.42 1.37.92 1.94 1.48.58.57 1 1.14 1.3 1.7l-1.48 1.37a8.35 8.35 0 0 0-1.1-1.43c-.37-.39-.8-.73-1.3-1.01-.88-.53-1.63-.67-2.23-.43-.61.24-1.1.88-1.45 1.9a4.16 4.16 0 0 0-.15 2.77 3.9 3.9 0 0 0 1.83 2.01c.44.26.9.48 1.36.64l.65-1.85-1.74-1.02.62-1.78 4.1 2.43zm9.62.46l2.48 1.47-3.47 9.97-1.95-1.16-2.55-8.33-1.97 5.66-2.45-1.46 3.47-9.96 1.92 1.13 2.56 8.31 1.96-5.63zm6.29 14.58a5.3 5.3 0 0 1 0-3.9l2.01-5.76 2.56 1.52-2.04 5.87a2.98 2.98 0 0 0-.1 1.93c.2.58.59 1.04 1.19 1.4.58.34 1.1.42 1.56.22.45-.2.8-.66 1.05-1.36l2.04-5.87 2.59 1.53-2.01 5.77c-.49 1.4-1.24 2.25-2.26 2.54-1.02.29-2.24.01-3.67-.83a6.66 6.66 0 0 1-2.92-3.06zm12.58-3.4l4.75 2.82a5.7 5.7 0 0 1 2.36 2.38c.43.92.49 1.85.16 2.78-.32.92-.9 1.47-1.72 1.65-.83.17-1.8-.07-2.92-.74l-2.11-1.25-1.36 3.9-2.63-1.57 3.47-9.97zm2.96 6.73c1 .58 1.61.52 1.85-.18.13-.35.1-.69-.07-1.01a2.69 2.69 0 0 0-1.03-.94l-1.77-1.05-.74 2.13 1.76 1.05z"/></g></svg>    </div>
+  </div>
+</div>
+<!-- Blue Background End -->
+
+
+
+
+<!--Footer background Start-->
+<footer class="w-full bg-[#eaf6ff] mt-16 px-4 md:px-16 py-10">
+  <div class="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+
+    <!-- First Column -->
+    <div>
+      <div class="w-[140px] h-[45px] mb-4">
+        <!-- Logo SVG -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="140px" height="45px" fill="#072654" viewBox="0 0 1896 401"><path fill="#3395FF" d="M122.63 105.7l-15.75 57.97 90.15-58.3-58.96 219.98 59.88.05L285.05.48"/><path d="M25.6 232.92L.8 325.4h122.73l50.22-188.13L25.6 232.92m426.32-81.42..."/></svg>
+      </div>
+
+      <p class="text-gray-600 text-sm leading-relaxed">
+        Razorpay is the only payments solution in India that allows businesses to accept, process and disburse payments with its product suite...
+      </p>
+
+      <p class="text-gray-500 text-xs mt-4 leading-relaxed">
+        Disclaimer: The RazorpayX powered Current Account and VISA corporate credit card are provided by RBI licensed banks...
+      </p>
+
+      <h2 class="text-gray-700 text-lg font-semibold mt-6">SUBSCRIBE TO OUR NEWSLETTER</h2>
+      <div class="flex border border-gray-300 rounded mt-3 overflow-hidden">
+        <input type="email" placeholder="Your email address" class="w-full px-4 py-2 focus:outline-none">
+        <button class="flex items-center px-4 bg-white text-blue-500 font-semibold hover:text-blue-800">
+          Subscribe <i class="fa-solid fa-arrow-right-long ml-2"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center mt-6 space-x-4">
+        <img src="image copy.png" class="h-10">
+        <img src="image copy 2.png" class="h-10">
+      </div>
+    </div>
+
+    <!-- Second Column -->
+    <div>
+      <ul class="space-y-6">
+        <li>
+          <h3 class="text-gray-800 font-semibold text-lg">BANKING PLUS</h3>
+          <ul class="text-blue-500 mt-2 space-y-1 text-sm">
+            <li>RazorpayX</li>
+            <li>Current Accounts</li>
+            <li>Payouts</li>
+            <li>Corporate Credit Card</li>
+            <li>View Live Demo</li>
+          </ul>
+        </li>
+
+        <li>
+          <h3 class="text-gray-800 font-semibold text-lg">LENDING</h3>
+          <ul class="text-blue-500 mt-2 space-y-1 text-sm">
+            <li>Razorpay Capital</li>
+            <li>Instant Settlements</li>
+            <li>Working Capital loans</li>
+            <li>Marketplace Instant Settlements</li>
+          </ul>
+        </li>
+
+        <li>
+          <h3 class="text-gray-800 font-semibold text-lg">RISK & FRAUD</h3>
+          <ul class="text-blue-500 mt-2 space-y-1 text-sm">
+            <li>Thirdwatch</li>
+            <li>PrePay CoD</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Third Column -->
+    <div>
+      <ul class="space-y-6">
+        <li>
+          <h3 class="text-gray-800 font-semibold text-lg">ACCEPT PAYMENTS</h3>
+          <ul class="text-blue-500 mt-2 space-y-1 text-sm">
+            <li>Payments Gateway</li>
+            <li>Payment Pages</li>
+            <li>Payment Links</li>
+            <li>QR Codes</li>
+            <li>Subscription</li>
+            <li>Smart Collect</li>
+          </ul>
+        </li>
+
+        <li>
+          <h3 class="text-gray-800 font-semibold text-lg">DEVELOPERS</h3>
+          <ul class="text-blue-500 mt-2 space-y-1 text-sm">
+            <li>Docs</li>
+            <li>Integration</li>
+            <li>API Reference</li>
+          </ul>
+        </li>
+
+        <li>
+          <h3 class="text-gray-800 font-semibold text-lg">RESOURCES</h3>
+          <ul class="text-blue-500 mt-2 space-y-1 text-sm">
+            <li>Blog</li>
+            <li>Customer Stories</li>
+            <li>Events</li>
+            <li>Chargeback Guide</li>
+            <li>Settlements Guide</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Fourth Column -->
+    <div>
+      <ul class="space-y-6">
+        <li>
+          <h3 class="text-gray-800 font-semibold text-lg">COMPANY</h3>
+          <ul class="text-blue-500 mt-2 space-y-1 text-sm">
+            <li>About Us</li>
+            <li>Careers</li>
+            <li>Term of Use</li>
+            <li>Privacy Policy</li>
+            <li>Grievance Redressal</li>
+            <li>Partners</li>
+            <li>White Papers</li>
+            <li>Corporate Information</li>
+          </ul>
+        </li>
+
+        <li>
+          <h3 class="text-gray-800 font-semibold text-lg">HELP & SUPPORT</h3>
+          <ul class="text-blue-500 mt-2 space-y-1 text-sm">
+            <li>Support</li>
+            <li>Knowledge base</li>
+          </ul>
+        </li>
+
+        <li>
+          <h3 class="text-gray-800 font-semibold text-lg">FIND US ONLINE</h3>
+          <div class="flex items-center space-x-3 mt-3">
+            <!-- Social Icons here -->
+            <!-- Add your svg icons again here if needed -->
+          </div>
+        </li>
+
+        <li>
+          <h3 class="text-gray-500 font-semibold text-base mt-4">REGD. OFFICE ADDRESS</h3>
+          <p class="text-gray-800 text-sm leading-relaxed mt-2">
+            Razorpay Software Private Limited, 1st Floor, SJR Cyber, 22 Laskar Hosur Road, Adugodi, Bengaluru, 560030, Karnataka, India<br>
+            CIN: U72200KA2013PTC097389<br>
+            © Razorpay 2022<br>
+            All Rights Reserved
+          </p>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</footer>
+<!--Footer background End-->
+
+<div class="bg-[#02042a] py-5 text-center text-[16px] md:text-[18px] text-gray-300">
+  <p>© 2025 Razorpay Clone by <span class="text-blue-500 font-semibold">Priyanshu Tripathi</span></p>
+</div>
+
+</body>
+</html>
